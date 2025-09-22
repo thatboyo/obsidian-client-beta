@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Obsidian Launcher</title>
+    <style>
+       html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #181a1b;
+    font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.auth-box, .launcher-box {
+    background: rgba(30,32,34,0.98);
+    border-radius: 18px;
+    box-shadow: 0 0 40px #0ff2, 0 0 10px #000a;
+    padding: 48px 40px 32px 40px;
+    text-align: center;
+    min-width: 340px;
+    max-width: 90vw;
+}
+h1, h2 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #0ff, #09f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 12px #0ff8;
+    margin-bottom: 30px;
+    font-weight: 700;
+
+    </style>
+</head>
+<body>
+    <div class="auth-box">
+        <h2>ENTER AUTH KEY</h2>
+        <p>include dashes</p>
+        <input type="password" id="authKey" placeholder="XXXX-XXXX-XXXX-XXXX">
+        <button onclick="validateKey()">UNLOCK LAUNCHER</button>
+        <p id="error" style="color: #ff0066;"></p>
+    </div>
+
+    <script>
+        function validateKey() {
+            const key = document.getElementById('authKey').value;
+            // Hardcoded valid key (replace with your own)
+            const validKey = "1234-1234-1234-1234"; 
+            
+            if (key === validKey) {
+                // Pass key via URL parameter
+                window.location.href = `launcher.html?key=${key}`;
+            } else {
+                document.getElementById('error').textContent = "INVALID KEY";
+            }
+        }
+    </script>
+</body>
+</html>

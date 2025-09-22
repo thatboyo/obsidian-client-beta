@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Obsidian Client</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: dark; }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #181a1b;
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+            overflow: hidden;
+        }
+        #bg-dots {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .launch-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .title {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, #0ff, #09f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px #0ff8;
+            margin-bottom: 1rem;
+        }
+        .subtitle {
+            color: #aaa;
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+        .launch-btn {
+            background: linear-gradient(90deg, #0ff, #09f);
+            color: #181a1b;
+            border: none;
+            border-radius: 12px;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 35px #0ff5;
+            transition: all 0.3s ease;
+        }
+        .launch-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 50px #0ffb;
+        }
+    </style>
+</head>
+<body onload="validateKey()">
+  <script>
+function cloakThatShit(url) {
+  // Open the about:blank window FIRST
+  const win = window.open('about:blank', '_blank');
+  
+  // Immediately inject the iframe BEFORE the page can render
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          body { margin: 0; overflow: hidden; }
+          iframe {
+            border: none;
+            width: 100vw;
+            height: 100vh;
+          }
+        </style>
+      </head>
+      <body>
+        <iframe src="${url}"></iframe>
+      </body>
+    </html>
+  `);
+  win.document.close(); // Seal the fucking deal
+}
+</script>
+
+
+
+    <canvas id="bg-dots"></canvas>
+    <div class="launch-container">
+        <h1 class="title">OBSIDIAN CLIENT</h1>
+        <p class="subtitle">Welcome to Obsidian!</p>
+      <button class="launch-btn" onclick="cloakThatShit('supersecretclientlauncher.html')">
+ LAUNCH OBSIDIAN
+</button>
+    </div>
+
+    <script>
+        // Floating dots background
+        const canvas = document.getElementById('bg-dots');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        for(let i = 0; i < 30; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                dx: (Math.random() - 0.5) * 0.4,
+                dy: (Math.random() - 0.5) * 0.4,
+                alpha: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${particle.alpha})`;
+                ctx.shadowColor = "#0ff";
+                ctx.shadowBlur = 15;
+                ctx.fill();
+                
+                particle.x += particle.dx;
+                particle.y += particle.dy;
+                
+                if(particle.x < 0 || particle.x > canvas.width) particle.dx *= -1;
+                if(particle.y < 0 || particle.y > canvas.height) particle.dy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+      
+
+
+    </script>
+</body>
+</html>

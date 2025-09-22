@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta charset="UTF-8">
+  <title>Obsidian Client</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #181a1b;
+      font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+    /* Canvas as background */
+    #bg-dots {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+    /* Main content box */
+    .container {
+      position: relative;
+      z-index: 2;
+      background: rgba(30,32,34,0.98);
+      border-radius: 18px;
+      box-shadow: 0 0 40px #0ff2, 0 0 10px #000a;
+      padding: 48px 40px 32px 40px;
+      text-align: center;
+      min-width: 340px;
+      max-width: 10vw;
+      margin: 0 auto;
+      top: 50vh;
+      transform: translateY(-50%);
+    }
+    .logo {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      color: #0ff;
+      margin-bottom: 30px;
+      font-weight: 700;
+      text-shadow: 0 0 10px #0ff8, 0 0 2px #fff;
+      user-select: none;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .btn {
+      background: linear-gradient(90deg, #0ff, #09f);
+      color: #181a1b;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      padding: 16px 0;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 16px #0ff5;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+      width: 100%;
+      outline: none;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #09f, #0ff);
+      color: #fff;
+      box-shadow: 0 0 28px #0ffb;
+      transform: translateY(-2px) scale(1.03);
+    }
+    @media (max-width: 500px) {
+      .container {
+        padding: 24px 8px;
+        min-width: unset;
+      }
+      .logo {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-dots"></canvas>
+  <div class="container">
+    <div class="logo">Obsidian Client Beta 0.9</div>
+    <div class="btn-group">
+      <button class="btn" onclick="window.location.href='authkey.html'">Already Have an Auth Key</button>
+      <button class="btn" onclick="window.location.href='https://ko-fi.com/thattoaster'">Buy an Auth Key</button>
+      <button class="btn" onclick="window.location.href='credits.html'">Credits</button>
+      <button class="btn" onclick="window.location.href='about.html'">About</button>
+</div>
+
+    </div>
+  </div>
+  <script>
+    // Responsive canvas sizing
+    const canvas = document.getElementById('bg-dots');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Dot properties
+    const DOTS = 20;
+    const dots = [];
+    for (let i = 0; i < DOTS; i++) {
+      dots.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.5 + 0.3
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let dot of dots) {
+        dot.x += dot.dx;
+        dot.y += dot.dy;
+        if (dot.x < 0 || dot.x > canvas.width) dot.dx *= -1;
+        if (dot.y < 0 || dot.y > canvas.height) dot.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.r, 0, 2 * Math.PI);
+        ctx.fillStyle = `rgba(255,255,255,${dot.alpha})`;
+        ctx.shadowColor = "#fff";
+        ctx.shadowBlur = 6;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+ <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  kofiWidgetOverlay.draw('thattoaster', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Support me',
+    'floating-chat.donateButton.background-color': '#00b9fe',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body>
+</html>

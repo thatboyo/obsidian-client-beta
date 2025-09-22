@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Obsidian Client – Entertainment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <script>
+(function() {
+  // Get theme from localStorage or default to dark
+  const theme = localStorage.getItem('obsidianTheme') || 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+
+  // Optional: If you want to allow switching theme on any page
+  window.setObsidianTheme = function(newTheme) {
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('obsidianTheme', newTheme);
+  }
+})();
+</script>
+  <script>
+    // Cloak function for stealthy about:blank iframe opening
+    function cloakThatShit(url) {
+      const win = window.open('about:blank', '_blank');
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>
+            body { margin: 0; overflow: hidden; }
+            iframe { border: none; width: 100vw; height: 100vh; }
+          </style>
+        </head>
+        <body>
+          <iframe src="${url}"></iframe>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+  </script>
+</head>
+<body>
+  <canvas id="bg-dots"></canvas>
+  <div class="main-layout">
+    <nav class="sidebar">
+      <button class="tab" onclick="window.location.href='supersecretclientlauncher.html'">Home</button>
+      <button class="tab" onclick="window.location.href='games.html'">Games</button>
+      <button class="tab active" onclick="window.location.href='entertainment.html'">Entertainment</button>
+      <button class="tab" onclick="window.location.href='comingsoon.html'">Unblock</button>
+      <button class="tab" onclick="window.location.href='settings.html'">Settings</button>
+    </nav>
+    <div class="container">
+      <div class="content-box">
+        <div class="logo">Obsidian Client</div>
+        <div class="section-title">Free Streaming & Entertainment</div>
+        <div class="entertainment-grid">
+          <div class="ent-app" onclick="cloakThatShit('https://123movieshub.tc')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/123movies.png" class="ent-img" alt="123Movies">
+            <div class="ent-name">123Movies</div>
+            <div class="ent-desc">Free Movies</div>
+          </div>
+          <div class="ent-app" onclick="cloakThatShit('https://hianime.to')">
+            <img src="https://hianime.to/images/logo.png" class="ent-img" alt="Hianime">
+            <div class="ent-name">Hianime</div>
+            <div class="ent-desc">Free Anime</div>
+          </div>
+          <div class="ent-app" onclick="cloakThatShit('https://series9.la')">
+            <img src="https://series9.la/images/series9.png" class="ent-img" alt="Series9">
+            <div class="ent-name">Series9</div>
+            <div class="ent-desc">Free TV Series</div>
+          </div>
+          <div class="ent-app" onclick="cloakThatShit('https://www.cineb.net')">
+            <img src="https://www.cineb.net/images/logo.png" class="ent-img" alt="Cineb">
+            <div class="ent-name">Cineb</div>
+            <div class="ent-desc">Free Netflix</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Floating dots background
+    const canvas = document.getElementById('bg-dots');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const dots = [];
+    for (let i = 0; i < 28; i++) {
+      dots.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.5 + 0.3
+      });
+    }
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let dot of dots) {
+        dot.x += dot.dx;
+        dot.y += dot.dy;
+        if (dot.x < 0 || dot.x > canvas.width) dot.dx *= -1;
+        if (dot.y < 0 || dot.y > canvas.height) dot.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.r, 0, 2 * Math.PI);
+        ctx.fillStyle = `rgba(255,255,255,${dot.alpha})`;
+        ctx.shadowColor = "#0ff";
+        ctx.shadowBlur = 10;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Highlight active tab based on current page
+    (function() {
+      const path = window.location.pathname.toLowerCase();
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => {
+        if(path.includes(tab.textContent.trim().toLowerCase())) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

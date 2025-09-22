@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Obsidian Client – Popular Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<script>
+(function() {
+  // Get theme from localStorage or default to dark
+  const theme = localStorage.getItem('obsidianTheme') || 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+
+  // Optional: If you want to allow switching theme on any page
+  window.setObsidianTheme = function(newTheme) {
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('obsidianTheme', newTheme);
+  }
+})();
+</script>
+</head>
+<body>
+    <script>
+function cloakThatShit(url) {
+  // Open the about:blank window FIRST
+  const win = window.open('about:blank', '_blank');
+  
+  // Immediately inject the iframe BEFORE the page can render
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          body { margin: 0; overflow: hidden; }
+          iframe {
+            border: none;
+            width: 100vw;
+            height: 100vh;
+          }
+        </style>
+      </head>
+      <body>
+        <iframe src="${url}"></iframe>
+      </body>
+    </html>
+  `);
+  win.document.close(); // Seal the  deal
+}
+</script>
+
+
+
+  <canvas id="bg-dots"></canvas>
+  <div class="main-layout">
+    <nav class="sidebar">
+      <button class="tab" onclick="window.location.href='supersecretclientlauncher.html'">Home</button>
+      <button class="tab active" onclick="window.location.href='games.html'">Games</button>
+      <button class="tab" onclick="window.location.href='entertainment.html'">Entertainment</button>
+      <button class="tab" onclick="window.location.href='comingsoon.html'">Unblock</button>
+      <button class="tab" onclick="window.location.href='settings.html'">Settings</button>
+    </nav>
+    <div class="container">
+      <div class="content-box">
+        <div class="logo">Obsidian Client</div>
+        <div class="section-title">Popular Games</div>
+        <div class="popular-grid">
+          <div class="game-app">
+            <img src="https://via.placeholder.com/70x70?text=CC3D" class="game-img" alt="Crazyy Cattle 3D">
+            <div class="game-name">Crazyy Cattle 3D</div>
+            <div class="game-desc">A wild 3D cattle adventure!</div>
+          </div>
+          <div class="game-app">
+            <img src="https://via.placeholder.com/70x70?text=EGLR" class="game-img" alt="Eaglercraft">
+            <div class="game-name">Eaglercraft</div>
+            <div class="game-desc">Minecraft in your browser.</div>
+          </div>
+          <div class="game-app">
+            <img src="https://via.placeholder.com/70x70?text=SLOPE" class="game-img" alt="Slope">
+            <div class="game-name">Slope</div>
+            <div class="game-desc">Dodge and roll forever!</div>
+          </div>
+        </div>
+       <button class="launch-btn" onclick="cloakThatShit('https://thatboyo.github.io/toaster-games')">
+  LAUNCH TOASTER GAMES
+</button>
+     
+      </div>
+    </div>
+  </div>
+  <script>
+    // Floating dots background
+    const canvas = document.getElementById('bg-dots');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const DOTS = 20;
+    const dots = [];
+    for (let i = 0; i < DOTS; i++) {
+      dots.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.5 + 0.3
+      });
+    }
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let dot of dots) {
+        dot.x += dot.dx;
+        dot.y += dot.dy;
+        if (dot.x < 0 || dot.x > canvas.width) dot.dx *= -1;
+        if (dot.y < 0 || dot.y > canvas.height) dot.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.r, 0, 2 * Math.PI);
+        ctx.fillStyle = `rgba(255,255,255,${dot.alpha})`;
+        ctx.shadowColor = "#fff";
+        ctx.shadowBlur = 6;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+      }
+    })();
+
+    // Highlight active tab based on current page
+    (function() {
+      const path = window.location.pathname.toLowerCase();
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => {
+        if(path.includes(tab.textContent.trim().toLowerCase())) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+    })();
+
+    // Launch Toaster Games in about:blank with iframe for cloaking
+   
+
+document.getElementById('launchToaster').onclick = function() {
+  let win = window.open('about:blank', '_blank');
+  if (win) win.location = "https://thatboyo.github.io/toaster-games";
+};
+
+  </script>
+   <button class="launch-btn" id="launchToaster">Launch Toaster Games</button>
+</body>
+</html>
